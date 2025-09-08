@@ -1,0 +1,383 @@
+* {
+    box-sizing: border-box !important;
+    font-family: vazir !important;
+    direction: rtl !important; 
+}
+body {
+    background-color: rgb(223, 231, 238) !important;
+}
+body a {
+    text-decoration: none !important;
+    color: black !important;
+}
+body header {
+    background-color: white !important;
+    width: 100% !important;
+    height: 70px !important;
+    padding: 15px 40px !important;
+    position: relative !important;
+}
+body nav {
+    background-color: white !important;
+    width: 100% !important;
+    height: 55px !important;
+    padding: 10px 40px !important;
+    border-bottom-left-radius: 20px !important;
+    border-bottom-right-radius: 20px !important;
+    position: relative !important;
+}
+.sticky {
+    position: fixed !important;
+    top: 0px !important;
+    z-index: 1000 !important;
+    transition-duration: 0.5s !important;
+}
+.logo {
+    font-family: logo !important;
+    font-size: 30px !important;
+    font-weight: bold;
+}
+.img-nav {
+    width: 25px !important;
+    height: 25px !important;
+}
+.img-nav1 {
+    width: 25px !important;
+    height: 25px !important;
+}
+.navbar-nav {
+    margin-right: 2vw !important;
+} 
+#div-shopbag {
+    padding: 5px 5px 5px 5px!important;
+    height: 35px !important;
+    font-size: 12px !important;
+    color: gray !important;
+    border: solid 1px gray !important;
+    border-radius: 10px !important;
+    transition-duration: 0.5s !important;
+    cursor: pointer !important;
+}
+#div-shopbag:hover {
+    background-color: #dc3545 !important;
+    color: white !important;
+    transform: scale(1) !important;
+}
+header div a:hover {
+    color: #dc3545 !important;
+}
+.nav-link:hover {
+    color: #dc3545 !important;
+}  
+.dropdown-item img {
+    width: 25px !important;
+    height: 25px !important;
+}
+.dropdown-item:hover {
+    color: #dc3545 !important;
+}
+#navr {
+    height: 70px !important;
+    background-color: white !important;
+    position: fixed !important;
+    bottom: 0px !important;
+    box-shadow: 1px 1px 2px !important;
+    z-index: 1000 !important;
+    padding-top: 10px !important;
+}
+#navr p {
+    text-align: center !important;
+}
+#navr-dropup img {
+    cursor:  pointer !important;
+    margin-right: 45px !important;
+}
+@media screen and (max-width:1330px) {
+    .carousel img {
+        height: 50px !important;
+    }
+}
+@media screen and (max-width:860px) {
+    .form-control {
+        display: none !important;
+    }
+    .logo {
+        margin-right: 25vw !important;
+    }
+    #submit {
+        display: none !important;
+    }
+    #div-shopbag {
+        border: none !important;
+    }
+    #div-shopbag p {
+        display: none !important;
+    }
+    .img-nav {
+        display: none !important;
+    }
+    #navr {
+        display: flex !important;
+        justify-content: space-evenly !important;
+    }
+    #footerr {
+        margin-bottom: 70px !important;
+    }
+    .navbar {
+        display: none !important;
+    }
+    #banner-phone {
+        width: 90% !important;
+        height: auto !important;
+    }
+    footer {
+        display: none !important;
+    }
+    #new {
+        display: none !important;
+    }
+    #icon2 {
+        display: none !important;
+    }
+}
+@media screen and (min-width:860px) {
+    #navr {
+        display: none !important;
+    }
+    #footerr {
+        display: none !important;
+    }
+}
+#showbasc {
+    width: 400px;
+    max-height: 600px;
+    z-index: 1000;
+    position: absolute;
+    display: none;
+    background-color: white;
+    left: 30px;
+    top: 80px;
+    border-radius: 20px;
+    box-shadow: 1px 1px 10px;
+    padding: 10px 10px;
+    overflow: scroll ;
+}
+/* main */
+#slider {
+    border-radius: 50px !important;
+}
+#slider img {
+    border-radius: 50px !important;
+    height: 300px !important;
+    object-fit: cover !important;
+}
+@media screen and (max-width:850px) {
+    .carousel-caption-off {
+        right: 250px !important; 
+    }
+}
+@media screen and (min-width:850px) {
+    .carousel-caption-off {
+        right: 300px !important;
+    }
+    #off img {
+        margin-right: 30px !important;
+    }
+}
+#off {
+    border-radius: 50px !important;
+    border: solid 1px !important;
+    background-color: white !important;
+    height: 360px !important;
+}
+#off img {
+    border-radius: 50px !important;
+    height: 250px !important;
+}
+.carousel-caption-off { 
+    top: 0.1px !important;
+}
+#header-font {
+    font-family: header !important;
+}
+#new {
+    border: solid 1px black !important;
+    height: 360px !important;
+    border-radius: 50px !important;
+    background-color: white !important;
+}
+#new article section img {
+    border-radius: 50px !important;
+    height: 160px !important;
+    width: fit-content !important;
+    border-radius: 50px !important;
+    margin-right: 20px !important;
+}
+#new article section p {
+    text-align: center !important;
+}
+#new article section button {
+    font-size: 14px !important;
+    margin-right: 35px !important;
+}
+#new article section {
+    transition-duration: 0.5s !important;
+}
+#new article section:hover {
+    box-shadow: 1px 1px 10px black !important;
+    border-radius: 20px !important;
+    transform: translateY(-10px) !important;
+}
+
+/* laptop */
+#Laptop-brand {
+    width: 100% !important;
+    background: rgba(0, 0, 0, 0.5) url(img/laptopstopicpage-2048px-3685-2x1-1.webp) !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    background-size: cover !important;
+    background-blend-mode: darken !important;
+    background-attachment: fixed !important;
+    height: fit-content !important;
+}
+#Laptop-brand img {
+    width: 170px !important;
+    height: 150px !important;
+    border-radius: 20px !important;
+}
+.brand-hover {
+    opacity: 0 !important;
+}
+.brand-hover:hover {
+    transform: scaleY(1) !important;
+    box-shadow: 1px 1px 10px white !important;
+} 
+.brand-popup {
+    transition-duration: 4s !important;
+    opacity: 1 !important;
+}
+.products-scroll {
+    width: 90% !important;
+    height: fit-content !important;
+    margin: auto !important;
+    background-color: white !important;
+    border-radius: 20px !important;
+    padding-right: 20px !important;
+    padding-left: 20px !important;
+    padding-top: 10px !important;  
+}
+.card-products-scroll {
+    width: 193px !important;
+    height: 315px !important;
+    padding-top: 10px!important;
+    padding-bottom: 15px!important;
+    transition-duration: 0.5s !important;
+    text-decoration: none !important;
+    color: black !important;
+}
+.card-products-scroll:hover {
+    box-shadow: 1px 1px 10px black !important;
+    border-radius: 20px !important;
+    transform: translateY(-10px) !important;
+}
+.card-products-scroll .card-products-scroll-img {
+    display: block !important;
+    height: 140px !important;
+    width: 140px !important;
+    margin-right: 20px !important;
+}
+.card-products-scroll p {
+    margin: auto !important;
+    width: 170px !important;
+    font-size: 14px !important;
+}
+.card-products-scroll .icon-product-card img{
+    width: 20px !important;
+    height: 20px !important;
+    display: block !important;
+}
+.card-products-scroll .icon-product-card p {
+    font-size: 10px !important;
+    color: black;
+}
+.add-basc {
+    transition-duration: 0.5s !important;
+    cursor: pointer !important;
+}
+.add-basc:hover {
+    transform: rotate(360deg) !important;
+}
+#counter {
+    width: 24px !important;
+    height: 24px !important;
+}
+.countershow {
+    position: absolute !important;
+    background-color: red;
+    border-radius: 100%;
+    top: 7px;
+    left: 120px;
+    color: white;
+    text-align: center !important;
+}
+.active {
+    color: #b62329;
+}
+/* phone */
+#phone-brand {
+    width: 100% !important;
+    background: rgba(0, 0, 0, 0.5) url(img/The-Best-Phones-to-buy-in-2024.jpg) !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    background-size: cover !important;
+    background-blend-mode: darken !important;
+    background-attachment: fixed !important;
+    height: fit-content !important;
+}
+#phone-brand img {
+    width: 170px !important;
+    height: 150px !important;
+    border-radius: 20px !important;
+}
+.brand-hover {
+    transition-duration: 0.2s !important;
+}
+.brand-hover:hover {
+    transform: scaleY(1) !important;
+    box-shadow: 1px 1px 10px white !important;
+} 
+
+/* camera */
+#camera-brand {
+    width: 100% !important;
+    background: rgba(0, 0, 0, 0.5) url(img/1140-digital-camera-viewfinder.jpg) !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    background-size: cover !important;
+    background-blend-mode: darken !important;
+    background-attachment: fixed !important;
+    height: fit-content !important;
+}
+#camera-brand img {
+    width: 170px !important;
+    height: 150px !important;
+    border-radius: 20px !important;
+}
+.brand-hover {
+    transition-duration: 0.2s !important;
+}
+.brand-hover:hover {
+    transform: scaleY(1) !important;
+    box-shadow: 1px 1px 10px white !important;
+} 
+#banner-phone {
+    width: 80% !important;
+    display: block !important;
+    margin: auto !important;
+    object-fit: cover !important;
+}
+
+.d-shopbag:hover {
+    background-color: #DEE2E6 !important;
+    cursor: pointer !important;
+}

@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="main.css" />
+    <link rel="stylesheet" href="font.css" /> 
+    <link rel="stylesheet" href="css/bootstrap.rtl.min.css" />
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="register.html"></script>
+    <title>فروشگاه</title>
+  </head>
+  <body onscroll="scroll()">
+    <header class="d-flex justify-content-between">
+      <div class="d-flex gap-2">
+        <a href="mian.html"><p class="logo ms-lg-3"><span class="text-danger">Pro</span>store.ir</p></a>
+        <input class="form-control m-auto col-lg-10 ms-5 bg-body-tertiary" type="search" placeholder="جستجو" aria-label="Search">
+      </div>
+      <div id="counter"></div>
+      <div id="submit" class="mt-2 d-flex justify-content-between gap-1">
+        <img class="img-nav mt-2" src="icon/icons8-account-100.png" alt="" />
+        <p id="registered" class="mt-2 text-primary">کاربر گرامی خوش آمدید</p>
+        <div id="div-shopbag" class="d-flex gap-2 ms-4" onclick="showbasc()">
+          <img class="img-nav1" src="icon/icons8-shopping-cart-64 (1).png" alt="">
+          <p class="mt-1">سبد خرید</p>
+        </div>
+        <div id="showbasc">
+            <p class="text-center">سبد خرید</p>
+            <ul id="bag-items"></ul>
+        </div>
+    </header>
+    <nav class="navbar navbar-expand nav-underline">
+        <div class="navbar bg-body">
+          <ul class="navbar-nav gap-4 col-12">
+            <li class="nav-item dropdown">
+              <a class="nav-link text-black d-flex gap-2" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                <img src="icon/svgexport-3.svg" alt="">
+                دسته بندی محصولات
+              </a>
+              <ul class="dropdown-menu">
+                <li>
+                  <a class="dropdown-item gap-2" href="laptop.html">
+                    <img src="img/DESKTOPMENU-018e836a-16ec-453b-8059-6c915060aa41.png" alt="">
+                    لپتاپ
+                  </a>
+                </li>
+                <li>
+                  <a class="dropdown-item gap-2" href="phone.html">
+                    <img src="img/DESKTOPMENU-a746e584-04e2-4476-864a-155bbdbb2aa8.png" alt="">
+                    موبایل
+                  </a>
+                </li>
+                <li>
+                  <a class="dropdown-item gap-2" href="camera.html">
+                    <img src="img/DESKTOPMENU-dc01dd8c-203b-4b6a-a227-581c7b8c9331.png" alt="">
+                    دوربین
+                  </a>
+                </li>
+              </ul>
+            </li>
+            <li class="nav-item d-flex">
+              <img src="icon/svgexport-5.svg" alt="">
+              <a class="nav-link text-black" href="#">خرید اقساطی</a>
+            </li>
+            <li class="nav-item d-flex">
+              <img src="icon/svgexport-6.svg" alt="">
+              <a class="nav-link text-black" href="#">مجله پرو استور</a>
+            </li>
+            <li class="nav-item d-flex">
+              <img src="icon/svgexport-7.svg" alt="">
+              <a class="nav-link text-black" href="#">پیشنهاد طلایی</a>
+            </li>
+            <li class="nav-item d-flex">
+              <img src="icon/svgexport-8.svg" alt="">
+              <a class="nav-link text-black" href="#">شعب پرو استور</a>
+            </li>
+            <li class="nav-item d-flex">
+              <img src="icon/svgexport-9.svg" alt="">
+              <a class="nav-link text-black" href="#">نمایندگی پرو استور بگیرید !</a>
+            </li>
+          </ul>
+        </div>
+        <div class="modal" id="added">
+          <div class="modal-dialog">
+            <div class="modal-content">
+              <div class="modal-header text-center">
+                محصول به سبد خرید اضافه شد
+              </div>
+              <div class="modal-footer">
+                <button 
+                  onclick="unadded()"
+                  class="btn btn-danger m-auto">متوجه شدم</button>
+              </div>
+            </div>
+          </div>
+        </div>
+    </nav>
+      <main>
+        <!-- slider -->
+        <div id="slider" class="carousel slide col-lg-11 col-sm-12 m-auto mt-4" data-bs-ride="carousel">
+          <ul class="carousel-indicators text-light">
+            <li data-bs-target="#slider" data-bs-slide-to="0" class="active"></li>
+            <li data-bs-target="#slider" data-bs-slide-to="1"></li>
+            <li data-bs-target="#slider" data-bs-slide-to="2"></li>
+            <li data-bs-target="#slider" data-bs-slide-to="3"></li>
+            <li data-bs-target="#slider" data-bs-slide-to="4"></li>
+          </ul>
+          <div class="carousel-inner">
+            <div class="carousel-item active" data-bs-interval="3000">
+              <img src="img/banner_SlideBanner_m7ASiM_f9bb7c80-82fa-42d2-a730-c95e8a30719d.webp" class="d-block w-100" alt="...">
+            </div>
+            <div class="carousel-item" data-bs-interval="3000">
+              <img src="img/dualsense-all-1352x326.jpg" class="d-block w-100" alt="...">
+            </div>
+            <div class="carousel-item" data-bs-interval="3000">
+              <img src="img/62524e2f1d31fbfd0f68cc3e5928cba4faddd6d6_1703507126.jpg" class="d-block w-100" alt="...">
+            </div>
+            <div class="carousel-item" data-bs-interval="3000">
+              <img src="img/nintendo-switch-oled-first-person-1352x326.jpg" class="d-block w-100" alt="...">
+            </div>
+            <div class="carousel-item" data-bs-interval="3000">
+              <img src="img/Canon-EOS-R5-C-3.webp" class="d-block w-100" alt="...">
+            </div>
+          </div>
+          <button class="carousel-control-prev" type="button" data-bs-target="#slider" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#slider" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+          </button>
+        </div>
+        <br>
+        <!-- محصولات جدید -->
+        <article class="d-flex flex-wrap justify-content-evenly">
+          <div id="new" class="col-lg-5 col-md-10 col-sm-12 m-auto mt-4">
+            <h2 id="header-font" class="ms-4 mt-3 text-danger">جدیدترین محصولات</h2>
+            <article class="d-flex flex-wrap ps-4 pe-4">
+              <section class="col-4">
+                <img src="img/0cff83999e4e1cbdaa329e3d172faa8b3c6f7877_1710578899.webp" alt="">
+                <p>گوشی موبایل سامسونگ مدل Galaxy A55</p>
+                <button class="mb-2 btn btn-danger">۲۰,۸۵۹,۰۰۰ تومان</button>
+              </section>
+              <section class="col-4">
+                <img src="img/b2c0eb53f0eeacdefb8771155bf5e4887222a654_1688388473.webp" alt="">
+                <p>MacBook Air MGN63 لپ تاپ 13.3 اینچی اپل</p>
+                <button class="mb-2 btn btn-danger">۴۶,۸۹۹,۰۰۰ تومان</button>
+              </section>
+              <section class="col-4">
+                <img src="img/6c681fdd6355247f309086a729a9a15cafe16355_1630759723.webp" alt="">
+                <p>دوربین دیجیتال بدون آینه سونی مدل ZV-E10</p>
+                <button class="mb-2 btn btn-danger">۴۵,۳۵۷,۰۰۰ تومان</button>
+              </section>
+            </article>
+          </div>
+        <!-- تخفیفات ویژه -->
+        <div id="off" class="carousel slide col-12 col-md-10 col-lg-5 m-auto mt-4">
+          <ul class="carousel-indicators text-danger">
+            <li data-bs-target="#off" data-bs-slide-to="0" class="active"></li>
+            <li data-bs-target="#off" data-bs-slide-to="1"></li>
+            <li data-bs-target="#off" data-bs-slide-to="2"></li>
+            <li data-bs-target="#off" data-bs-slide-to="3"></li>
+            <li data-bs-target="#off" data-bs-slide-to="4"></li>
+          </ul>
+          <div class="carousel-inner">
+            <h2 id="header-font" class="ms-4 mt-3 text-danger">تخفیف های ویژه</h2>
+            <div class="carousel-item active position-relative">
+                <img src="img/ps5-digital-2-ds-bundle-400x400.jpg" alt="">
+              <div class="carousel-caption col-4 ms-5 position-absolute carousel-caption-off">
+                <p class="mt-4 text-black"><del class="text-primary">29,999,000</del>  تومان  <span class="text-bg-danger rounded-2">%4-</span></p>
+                <button class="btn btn-danger text-light">28,850,000 تومان</button>
+                <p class="mt-3 text-black">PlayStation 5 Digital Two DualSence Bundle</p>
+                <p class="text-black-50">PS5 دیجیتال - باندل دو دوال سنس</p>
+              </div>
+            </div>
+            <div class="carousel-item position-relative">
+                <img src="img/9ac229bf6aa0647d64b50d6d18a6aae0295f3706_1710147858.webp" alt="">
+              <div class="carousel-caption col-4 ms-5 position-absolute carousel-caption-off d-block">
+                <p class="mt-4 text-black"><del class="text-primary">22,489,000</del>  تومان  <span class="text-bg-danger rounded-2">%9-</span></p>
+                <button class="btn btn-danger text-light">20,499,000 تومان</button>
+                <p class="mt-3 text-black">Asus ExpertBook B1 1215U 8GB 15.6 Inch Laptop</p>
+                <p class="text-black-50">لپ تاپ 15.6 اینچی ایسوس مدل ExpertBook B1 1215U</p>
+              </div>
+            </div>
+            <div class="carousel-item position-relative">
+                <img src="img/2e4ccdf3f0d327a718f5cab09de4a37d31824893_1722930111.webp" alt="">
+              <div class="carousel-caption col-4 ms-5 position-absolute carousel-caption-off">
+                <p class="mt-4 text-black"><del class="text-primary">26,999,000</del>  تومان  <span class="text-bg-danger rounded-2">%6-</span></p>
+                <button class="btn btn-danger text-light">25,299,000 تومان</button>
+                <p class="mt-3 text-black">amsung Galaxy A55 Dual SIM 128GB</p>
+                <p class="text-black-50">گوشی موبایل سامسونگ مدل Galaxy A55 دو سیم کارت</p>
+              </div>
+            </div>
+            <div class="carousel-item position-relative">
+                <img src="img/62e778ae3fd66e16079b64c257ed579013cbd457_1688207687.webp" alt="">
+              <div class="carousel-caption col-4 ms-5 position-absolute carousel-caption-off">
+                <p class="mt-4 text-black"><del class="text-primary">92,210,000</del>  تومان  <span class="text-bg-danger rounded-2">%7-</span></p>
+                <button class="btn btn-danger text-light">85,663,000 تومان</button>
+                <p class="mt-3 text-black">Sony Alpha a7 III 28-70mm camera</p>
+                <p class="text-black-50">دوربین دیجیتال سونی مدل  Alpha a7 III 28-70mm</p>
+              </div>
+            </div>
+            <div class="carousel-item position-relative">
+                <img src="img/d3d57e056b7f19ab90708496b7f91fa16b423a57_1697291823.webp" alt="">
+              <div class="carousel-caption col-4 ms-5 position-absolute carousel-caption-off">
+                <p class="mt-4 text-black"><del class="text-primary">20,299,000</del>  تومان  <span class="text-bg-danger rounded-2">%5-</span></p>
+                <button class="btn btn-danger text-light">19,299,000 تومان</button>
+                <p class="mt-3 text-black">HONOR 90 Dual SIM 256GB</p>
+                <p class="text-black-50">گوشی موبایل آنر مدل 90 دو سیم کارت</p>
+              </div>
+            </div>
+          </div>
+          <button class="carousel-control-prev" type="button" data-bs-target="#off" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon text-bg-dark rounded-circle" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#off" data-bs-slide="next">
+            <span class="carousel-control-next-icon text-bg-dark rounded-circle" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+          </button>
+        </div>
+      </div>
+        </article>
+        <br>
+        <!-- laptop -->
+        <article class="m-auto" id="Laptop-brand">
+          <h2 id="header-font" class="text-center text-white">لپتاپ ها</h2>
+          <br>
+          <section class="d-flex justify-content-around flex-wrap pb-5 gap-2">
+            <div>
+              <img class="brand-hover" src="img/asus.png" alt="">
+            </div>
+            <div>
+              <img class="brand-hover" src="img/msi.png" alt="">
+            </div>
+            <div>
+              <img class="brand-hover" src="img/MAC.jpg" alt="">
+            </div>
+            <div>
+              <img class="brand-hover" src="img/hp.webp" alt="">
+            </div>
+          </section>
+        </article>
+        <br>
+        </div>
+        <article class="products-scroll">
+          <div class="d-flex justify-content-between">
+            <h2 id="header-font" class="ms-4 mt-3 text-danger">پرفروش ترین لپتاپ ها</h2>
+            <a href="#" class="mt-4 text-danger text-decoration-none">محصولات بیشتر <span style="font-size: 18px;">&#8592;</span></a>
+          </div>
+          <div class="d-flex flex-wrap justify-content-center">
+            <a class="card-products-scroll">
+              <img class="card-products-scroll-img" src="img/253028cf35177a9d122c11b7393ff379626ced22_1722192908.webp" alt="">
+              <div class="icon-product-card d-flex badge rounded-4 col-6 btn bg-light"><img src="icon/truck-fast-solid.svg" alt=""><p>ارسال سریع</p></div>
+              <p>لپ تاپ 15.6 اینچی ایسوس مدل Vivobook 15</p>
+              <div class="icon-product-card d-flex justify-content-between ps-2 pe-2"><img onclick="addbac(this)" class="mt-1 add-basc" src="icon/shopping-bag.svg" alt=""><div class=" d-flex badge col-4"><p>4.6</p><img src="icon/star-solid.svg" alt=""></div></div>
+              <button class="btn btn-success text-light ms-4">21,420,000 تومان</button>
+            </a>
+            <a class="card-products-scroll">
+              <img class="card-products-scroll-img" src="img/d5871f987049e67d857cb0f25b199b732b5e3d96_1725702136.webp" alt="">
+              <div class="icon-product-card d-flex badge rounded-4 col-6 btn bg-light"><img src="icon/truck-fast-solid.svg" alt=""><p>ارسال سریع</p></div>
+              <p>لپ تاپ 15.6 اینچی ام اس آی مدل Thin 15 B13UCX-i5</p>
+              <div class="icon-product-card d-flex justify-content-between ps-2 pe-2"><img onclick="addbac(this)" class="mt-1 add-basc" src="icon/shopping-bag.svg" alt=""><div class=" d-flex badge col-4"><p>4.6</p><img src="icon/star-solid.svg" alt=""></div></div>
+              <button class="btn btn-success text-light ms-4">48,000,000 تومان</button>
+            </a>
+            <a class="card-products-scroll">
+              <img class="card-products-scroll-img" src="img/2efa980b64a5fa919af0170e5c0086855a84e291_1720456963.webp" alt="">
+              <div class="icon-product-card d-flex badge rounded-4 col-6 btn bg-light"><img src="icon/truck-fast-solid.svg" alt=""><p>ارسال سریع</p></div>
+              <p>لپ تاپ 15.6 اینچی اچ‌ پی مدل G10 255-Athlon Silver</p>
+              <div class="icon-product-card d-flex justify-content-between ps-2 pe-2"><img onclick="addbac(this)" class="mt-1 add-basc" src="icon/shopping-bag.svg" alt=""><div class=" d-flex badge col-4"><p>4.6</p><img src="icon/star-solid.svg" alt=""></div></div>
+              <button class="btn btn-success text-light ms-4">17,800,000 تومان</button>
+            </a>
+            <a class="card-products-scroll">
+              <img class="card-products-scroll-img" src="img/b872d69721bf570c6c99278a890b6c82c87687db_1723641563.webp" alt="">
+              <div class="icon-product-card d-flex badge rounded-4 col-6 btn bg-light"><img src="icon/truck-solid.svg" alt=""><p>ارسال رایگان</p></div>
+              <p>لپ تاپ 13.6 اینچی اپل مدل MacBook Air MRXV3 2024</p>
+              <div class="icon-product-card d-flex justify-content-between ps-2 pe-2"><img onclick="addbac(this)" class="mt-1 add-basc" src="icon/shopping-bag.svg" alt=""><div class=" d-flex badge col-4"><p>4.6</p><img src="icon/star-solid.svg" alt=""></div></div>
+              <button class="btn btn-success text-light ms-4">64,399,000 تومان</button>
+            </a>
+            <a class="card-products-scroll">
+              <img class="card-products-scroll-img"src="img/15640781495b80d98af20e02809a552cae052aa6_1700476045.webp" alt="">
+              <div class="icon-product-card d-flex badge rounded-4 col-10 btn btn-group gap-2 bg-light">
+                <img src="icon/truck-fast-solid.svg" alt=""><p>ارسال سریع</p>
+                <img src="icon/gamepad-solid (1).svg" alt=""><p>گیمینگ</p>
+              </div>
+              <p>لپ تاپ 16 اینچی ایسوس مدل ROG Strix G16</p>
+              <div class="icon-product-card d-flex justify-content-between ps-2 pe-2"><img onclick="addbac(this)" class="mt-1 add-basc" src="icon/shopping-bag.svg" alt=""><div class=" d-flex badge col-4"><p>4.6</p><img src="icon/star-solid.svg" alt=""></div></div>
+              <button class="btn btn-success text-light ms-4">87,950,000 تومان</button>
+            </a>
+            <a class="card-products-scroll">
+              <img class="card-products-scroll-img" src="img/ccd33d30a890414268f4532b6d56d70338a203e3_1725697974.webp" alt="">
+              <div class="icon-product-card d-flex badge rounded-4 col-6 btn bg-light"><img src="icon/truck-fast-solid.svg" alt=""><p>ارسال سریع</p></div>
+              <p>لپ تاپ 15.6 اینچی اچ‌ پی مدل fd0361nia-15 i5-1334U-8GB</p>
+              <div class="icon-product-card d-flex justify-content-between ps-2 pe-2"><img onclick="addbac(this)" class="mt-1 add-basc" src="icon/shopping-bag.svg" alt=""><div class="d-flex badge col-4"><p>4.6</p><img src="icon/star-solid.svg" alt=""></div></div>
+              <button class="btn btn-success text-light ms-4">35,500,000 تومان</button>
+            </a>
+          </div>
+        </article>
+        <br>
+        <div class="flex-wrap d-flex justify-content-around mt-3 mb-3 col-lg-10 m-auto">
+          <img class="rounded-3" src="img/DESKTOPSECTIONBANNER-7cc1eca8-282c-4792-af43-80dc175f76e5.jpeg" alt="">
+          <img class="rounded-3" src="img/DESKTOPSECTIONBANNER-d14bd62c-cec1-47f8-bc20-d54f40e303ad.jpeg" alt="">
+          <img class="rounded-3" src="img/DESKTOPSECTIONBANNER-428d4faa-c8c3-4ab0-a059-2a6d05bc028d.jpeg" alt="">
+        </div>
+        <!-- mobile -->
+        <br>
+        <article class="m-auto" id="phone-brand">
+          <h2 id="header-font" class="text-center text-white">موبایل ها</h2>
+          <br>
+          <section class="d-flex justify-content-around flex-wrap pb-5 gap-2">
+            <div>
+              <img class="brand-hover" src="img/silver-metal-apple-logo-icon-png-701751694967874lyn8agzibp.png" alt="">
+            </div>
+            <div>
+              <img class="brand-hover" src="img/sum.png" alt="">
+            </div>
+            <div>
+              <img class="brand-hover" src="img/xiami.png" alt="">
+            </div>
+            <div>
+              <img class="brand-hover" src="img/huwi.png" alt="">
+            </div>
+          </section>
+        </article>
+        <br>
+        <article class="products-scroll">
+          <div class="d-flex justify-content-between">
+            <h2 id="header-font" class="ms-4 mt-3 text-danger">پرفروش ترین موبایل ها</h2>
+            <a href="#" class="mt-4 text-danger text-decoration-none">محصولات بیشتر <span style="font-size: 18px;">&#8592;</span></a>
+          </div>
+          <div class="d-flex flex-wrap justify-content-center">
+            <a class="card-products-scroll">
+              <img class="card-products-scroll-img" src="img/c0e079b958167bd0fdef1f0e12440e7fed29b1bd_1727853611.webp" alt="">
+              <div class="icon-product-card d-flex badge rounded-4 col-6 btn bg-light"><img src="icon/truck-fast-solid.svg" alt=""><p>ارسال سریع</p></div>
+              <p>گوشی موبایل اپل مدل iPhone 13 Pro Max ZDA تک سیم</p>
+              <div class="icon-product-card d-flex justify-content-between ps-2 pe-2"><img onclick="addbac(this)" class="mt-1 add-basc" src="icon/shopping-bag.svg" alt=""><div class=" d-flex badge col-4"><p>4.6</p><img src="icon/star-solid.svg" alt=""></div></div>
+              <button class="btn btn-success text-light ms-4">۹۲,۰۲۰,۰۰۰ تومان</button>
+            </a>
+            <a class="card-products-scroll">
+              <img class="card-products-scroll-img" src="img/42e6fe2ec2fd02c1e52abda18534bf403fd8f8e8_1727685940.webp" alt="">
+              <div class="icon-product-card d-flex badge rounded-4 col-6 btn bg-light"><img src="icon/truck-fast-solid.svg" alt=""><p>ارسال سریع</p></div>
+              <p>گوشی موبایل سامسونگ مدل S24 FE دو سیم کارت </p>
+              <div class="icon-product-card d-flex justify-content-between ps-2 pe-2"><img onclick="addbac(this)" class="mt-1 add-basc" src="icon/shopping-bag.svg" alt=""><div class=" d-flex badge col-4"><p>4.6</p><img src="icon/star-solid.svg" alt=""></div></div>
+              <button class="btn btn-success text-light ms-4">48,000,000 تومان</button>
+            </a>
+            <a class="card-products-scroll">
+              <img class="card-products-scroll-img" src="img/8c776cb3a61dbf955a8f9af271522cd10661bce7_1729494166.webp" alt="">
+              <div class="icon-product-card d-flex badge rounded-4 col-6 btn bg-light"><img src="icon/truck-fast-solid.svg" alt=""><p>ارسال سریع</p></div>
+              <p>گوشی موبایل شیائومی مدل Redmi Note 13 4G</p>
+              <div class="icon-product-card d-flex justify-content-between ps-2 pe-2"><img onclick="addbac(this)" class="mt-1 add-basc" src="icon/shopping-bag.svg" alt=""><div class=" d-flex badge col-4"><p>4.6</p><img src="icon/star-solid.svg" alt=""></div></div>
+              <button class="btn btn-success text-light ms-4">۹,۹۲۹,۰۰۰ تومان</button>
+            </a>
+            <a class="card-products-scroll">
+              <img class="card-products-scroll-img" src="img/8da0ac0e9c414ff6bc745cd6b032ef61e6d93cf1_1730113501.webp" alt="">
+              <div class="icon-product-card d-flex badge rounded-4 col-6 btn bg-light"><img src="icon/truck-solid.svg" alt=""><p>ارسال رایگان</p></div>
+              <p>گوشی موبایل اپل مدل iPhone 13 CH دو سیم‌ کارت</p>
+              <div class="icon-product-card d-flex justify-content-between ps-2 pe-2"><img onclick="addbac(this)" class="mt-1 add-basc" src="icon/shopping-bag.svg" alt=""><div class=" d-flex badge col-4"><p>4.6</p><img src="icon/star-solid.svg" alt=""></div></div>
+              <button class="btn btn-success text-light ms-4">۴۷,۴۴۰,۰۰۰ تومان</button>
+            </a>
+            <a class="card-products-scroll">
+              <img class="card-products-scroll-img" src="img/4080a289e33e3c79fb4f99928355128721f1f39f_1726036489.webp" alt="">
+              <div class="icon-product-card d-flex badge rounded-4 col-6 btn bg-light">
+                <img src="icon/truck-fast-solid.svg" alt=""><p>ارسال سریع</p>
+              </div>
+              <p>گوشی موبایل سامسونگ مدل Galaxy A05 دو سیم کارت</p>
+              <div class="icon-product-card d-flex justify-content-between ps-2 pe-2"><img onclick="addbac(this)" class="mt-1 add-basc" src="icon/shopping-bag.svg" alt=""><div class=" d-flex badge col-4"><p>4.6</p><img src="icon/star-solid.svg" alt=""></div></div>
+              <button class="btn btn-success text-light ms-4">۵,۳۶۵,۰۰۰ تومان</button>
+            </a>
+            <a class="card-products-scroll">
+              <img class="card-products-scroll-img" src="img/c5de8a24810b061f54bd35379d3d6562bdd8b412_1730109816.webp" alt="">
+              <div class="icon-product-card d-flex badge rounded-4 col-6 btn bg-light"><img src="icon/truck-fast-solid.svg" alt=""><p>ارسال سریع</p></div>
+              <p>گوشی موبایل هوآوی مدل Pura 70 دو سیم کارت</p>
+              <div class="icon-product-card d-flex justify-content-between ps-2 pe-2"><img onclick="addbac(this)" class="mt-1 add-basc" src="icon/shopping-bag.svg" alt=""><div class=" d-flex badge col-4"><p>4.6</p><img src="icon/star-solid.svg" alt=""></div></div>
+              <button class="btn btn-success text-light ms-4">6,۳۶۵,۰۰۰ تومان</button>
+            </a>
+          </div>
+        </article>
+        <img id="banner-phone" src="img/DESKTOPSECTIONBANNER-87f1f568-d2c9-4826-a8a5-32f0331695d2.png" alt="">
+        <br>
+        <!-- camera -->
+        <br>
+        <article class="m-auto" id="camera-brand">
+          <h2 id="header-font" class="text-center text-white">دوربین ها</h2>
+          <br>
+          <section class="d-flex justify-content-around flex-wrap pb-5 gap-2">
+            <div>
+              <img class="brand-hover" src="img/1e77c42756e3476467b30902f6b99b44.jpg" alt="">
+            </div>
+            <div>
+              <img class="brand-hover" src="img/sony.png" alt="">
+            </div>
+            <div>
+              <img class="brand-hover" src="img/gopro-logo-logo-transparent-png-116599096085uhdx2w2ac.png" alt="">
+            </div>
+            <div>
+              <img class="brand-hover" src="img/cn-11134216-7r98o-lqcr7hvl8ljs3c.jfif" alt="">
+            </div>
+          </section>
+        </article>
+        <br>
+        <article class="products-scroll">
+          <div class="d-flex justify-content-between">
+            <h2 id="header-font" class="ms-4 mt-3 text-danger">پرفروش ترین دوربین ها</h2>
+            <a href="#" class="mt-4 text-danger text-decoration-none">محصولات بیشتر <span style="font-size: 18px;">&#8592;</span></a>
+          </div>
+          <div class="d-flex flex-wrap justify-content-center">
+            <a class="card-products-scroll">
+              <img class="card-products-scroll-img" src="img/4031712.webp" alt="">
+              <div class="icon-product-card d-flex badge rounded-4 col-6 btn bg-light"><img src="icon/truck-fast-solid.svg" alt=""><p>ارسال سریع</p></div>
+              <p>دوربین دیجیتال کانن مدل EOS 2000D</p>
+              <div class="icon-product-card d-flex justify-content-between ps-2 pe-2"><img onclick="addbac(this)" class="mt-1 add-basc" src="icon/shopping-bag.svg" alt=""><div class=" d-flex badge col-4"><p>4.6</p><img src="icon/star-solid.svg" alt=""></div></div>
+              <button class="btn btn-success text-light mt-2 ms-4">31,780,۰۰۰ تومان</button>
+            </a>
+            <a class="card-products-scroll">
+              <img class="card-products-scroll-img" src="img/114000898.webp" alt="">
+              <div class="icon-product-card d-flex badge rounded-4 col-6 btn bg-light"><img src="icon/truck-fast-solid.svg" alt=""><p>ارسال سریع</p></div>
+              <p>دوربین دیجیتال کانن مدل EOS 90D</p>
+              <div class="icon-product-card d-flex justify-content-between ps-2 pe-2"><img onclick="addbac(this)" class="mt-1 add-basc" src="icon/shopping-bag.svg" alt=""><div class=" d-flex badge col-4"><p>4.6</p><img src="icon/star-solid.svg" alt=""></div></div>
+              <button class="btn btn-success text-light mt-2 ms-4">89,650,000 تومان</button>
+            </a>
+            <a class="card-products-scroll">
+              <img class="card-products-scroll-img" src="img/6c681fdd6355247f309086a729a9a15cafe16355_1630759723 (1).webp" alt="">
+              <div class="icon-product-card d-flex badge rounded-4 col-6 btn bg-light"><img src="icon/truck-fast-solid.svg" alt=""><p>ارسال سریع</p></div>
+              <p>دوربین دیجیتال بدون آینه سونی مدل ZV-E10</p>
+              <div class="icon-product-card d-flex justify-content-between ps-2 pe-2"><img onclick="addbac(this)" class="mt-1 add-basc" src="icon/shopping-bag.svg" alt=""><div class=" d-flex badge col-4"><p>4.6</p><img src="icon/star-solid.svg" alt=""></div></div>
+              <button class="btn btn-success text-light mt-2 ms-4">51,318,۰۰۰ تومان</button>
+            </a>
+            <a class="card-products-scroll">
+              <img class="card-products-scroll-img" src="img/e6659e87f0acb187ddc755963da351f1f20d5e34_1628496541.webp" alt="">
+              <div class="icon-product-card d-flex badge rounded-4 col-6 btn bg-light"><img src="icon/truck-solid.svg" alt=""><p>ارسال رایگان</p></div>
+              <p>دوربین دیجیتال سونی مدل ZV-1</p>
+              <div class="icon-product-card d-flex justify-content-between ps-2 pe-2"><img onclick="addbac(this)" class="mt-1 add-basc" src="icon/shopping-bag.svg" alt=""><div class=" d-flex badge col-4"><p>4.6</p><img src="icon/star-solid.svg" alt=""></div></div>
+              <button class="btn btn-success text-light mt-2 ms-4">۴8,90۰,۰۰۰ تومان</button>
+            </a>
+            <a class="card-products-scroll">
+              <img class="card-products-scroll-img" src="img/e4aeb9773f3458233c92090a0d9ebcf8c36cba8a_1709218624.webp" alt="">
+              <div class="icon-product-card d-flex badge rounded-4 col-6 btn bg-light">
+                <img src="icon/truck-fast-solid.svg" alt=""><p>ارسال سریع</p>
+              </div>
+              <p>دوربین فیلم برداری ورزشی مدل G53ER</p>
+              <div class="icon-product-card d-flex justify-content-between ps-2 pe-2"><img onclick="addbac(this)" class="mt-1 add-basc" src="icon/shopping-bag.svg" alt=""><div class=" d-flex badge col-4"><p>4.6</p><img src="icon/star-solid.svg" alt=""></div></div>
+              <button class="btn btn-success text-light mt-2 ms-4">3,195,۰۰۰ تومان</button>
+            </a>
+            <a class="card-products-scroll">
+              <img class="card-products-scroll-img" src="img/4b694d98a9d5d4a726b6c93e38852d0a227bf3d5_1616066594.webp" alt="">
+              <div class="icon-product-card d-flex badge rounded-4 col-6 btn bg-light"><img src="icon/truck-fast-solid.svg" alt=""><p>ارسال سریع</p></div>
+              <p>دوربین فیلم برداری ورزشی اینستا 360 مدل Insta360</p>
+              <div class="icon-product-card d-flex justify-content-between ps-2 pe-2"><img onclick="addbac(this)" class="mt-1 add-basc" src="icon/shopping-bag.svg" alt=""><div class=" d-flex badge col-4"><p>4.6</p><img src="icon/star-solid.svg" alt=""></div></div>
+              <button class="btn btn-success text-light mt-2 ms-4">20,700,۰۰۰ تومان</button>
+            </a>
+          </div>
+        </article>
+        <br>
+        <div id="icon2" class="d-flex flex-wrap justify-content-around mt-5">
+          <img class="col-lg-5 col-sm-10 rounded-3" src="img/DESKTOPSECTIONBANNER-f3046ee7-3eac-48f2-a65a-0f7d73b395a9.jpeg" alt="">
+          <img class="col-lg-5 col-sm-10 rounded-3" src="img/DESKTOPSECTIONBANNER-f1fa342a-8a80-4f70-a13d-7e06ea768aad.jpeg" alt="">
+        </div>
+      </main>
+      <br>
+
+<!-- footer -->
+<footer class=" mt-5 bg-white col-lg-12 pt-4">
+  <div class="container">
+    <div class="col-12 mb-4 d-flex">
+      <a class="d-flex" href="mian.html"><p class="logo ms-lg-3"><span class="text-danger">Pro</span>store.ir</p></a>
+    </div>
+    <div class="col-12 d-flex justify-content-between">
+      <div class="d-flex flex-column " style="font-size: 12px;">
+        <p class="mb-2 text-dark font-weight-bold" style="font-size: 14px;">درباره‌ی پرو استور</p>
+        <br>
+        <p class="text-muted font-weight-bold">تماس با ما</p>
+        <p class="text-muted font-weight-bold">درباره‌ی ما</p>
+        <p class="text-muted font-weight-bold">مجله‌ی دی‌جی‌لند</p>
+        <p class="text-muted font-weight-bold">شعب</p>
+        <p class="text-muted font-weight-bold">شرایط و قوانین</p>
+        <p class="text-muted font-weight-bold">خرید اقساطی</p>
+      </div>
+      <div class="d-flex flex-column" style="font-size: 12px;">
+        <p class="mb-2 text-dark font-weight-bold" style="font-size: 14px;">خدمات مشتریان</p>
+        <br>
+        <p class="text-muted font-weight-bold">پرسش‌های متداول</p>
+        <p class="text-muted font-weight-bold">راهنمای خرید</p>
+        <p class="text-muted font-weight-bold">شرایط بازگشت کالا</p>
+        <p class="text-muted font-weight-bold">ثبت شکایات</p>
+        <p class="text-muted font-weight-bold">حریم خصوصی</p>
+      </div>
+      <div class="d-flex flex-column" style="font-size: 12px;">
+        <p class="mb-2 text-dark font-weight-bold" style="font-size: 14px;">دسته‌بندی‌های پربازدید</p>
+        <br>
+        <p class="text-muted font-weight-bold">گوشی موبایل</p>
+        <p class="text-muted font-weight-bold">لپتاب</p>
+        <p class="text-muted font-weight-bold">دوربین عکاسی</p>
+      </div>
+      <div class="d-flex flex-column" style="font-size: 12px;">
+        <p class="mb-2 text-dark font-weight-bold" style="font-size: 14px;">ساعت پاسخگویی</p>
+        <br>
+        <p class="text-muted font-weight-bold">۷ روز هفته از ساعت ۹ الی ۲۰</p>
+        <div class="d-flex flex-column">
+          <div class="d-flex gap-1 cursor-pointer">
+            <img src="img/svgexport-15.svg" alt="Customer Service" class="img-fluid">
+            <div class="d-flex flex-column">
+              <div class="text-muted" style="font-size: 12px;">تلفن امور مشتریان</div>
+              <div class="text-muted" style="font-size: 12px;">021-41016</div>
+            </div>
+          </div>
+          <br>
+          <div class="d-flex gap-1 cursor-pointer">
+            <img src="img/svgexport-16.svg" alt="Public Relations" class="img-fluid">
+            <div class="d-flex flex-column">
+              <div class="text-muted" style="font-size: 12px;">روابط عمومی</div>
+              <div class="text-muted" style="font-size: 12px;">Info@prostore.com</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="d-flex flex-column">
+        <h1 class="text-dark font-weight-bold" style="font-size: 17px; ;">ما را دنبال کنید</h1>
+        <div class="d-flex gap-2 me-5">
+          <img src="img/svgexport-17.svg" alt="Instagram" class="img-fluid">
+          <img src="img/svgexport-18.svg" alt="Facebook" class="img-fluid">
+          <img src="img/svgexport-19.svg" alt="Twitter" class="img-fluid">
+          <img src="img/svgexport-20.svg" alt="LinkedIn" class="img-fluid">
+        </div>
+        <br>
+        <div class="mt-5">
+          <img style="width: 74px; height: 74px;" src="img/logo.png" alt="">
+          <img style="width: 74px; height: 74px;" src="img/samandehi.webp" alt="">
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="d-flex justify-content-start mt-3">
+    <div class="w-50">
+      <h1 class="font-weight-bold text-dark mb-2 ms-2">
+        فروشگاه اینترنتی <span class="text-danger">پرو استور</span>
+      </h1>
+      <p class="text-muted ms-2" style="font-size: 11px;">محتوای این بخش می‌تواند درباره فروشگاه یا توضیحاتی از خدمات باشد.</p>
+    </div>
+  </div>
+</footer>
+<!-- footer scrool -->
+<div class="bg-white container d-flex flex-column justify-content-center" id="footerr">
+  <p class="mt-3 text-center"><span class="text-danger">همراه شما هستیم </span>با ما در ارتباط باشید ...</p>
+  <p style="font-size: 14px;" class="text-muted text-center">7 روز هفته ساعت 9 الی 20</p>
+  <div class="d-flex gap-1  justify-content-center">
+    <div class="d-flex gap-1 cursor-pointer">
+      <img src="img/svgexport-15.svg" alt="Customer Service" class="img-fluid">
+      <div class="d-flex flex-column">
+        <div class="text-muted" style="font-size: 12px;">تلفن امور مشتریان</div>
+        <div class="text-muted" style="font-size: 12px;">021-41016</div>
+      </div>
+    </div>
+    <div class="d-flex gap-1 cursor-pointer">
+      <img src="img/svgexport-16.svg" alt="Public Relations" class="img-fluid">
+      <div class="d-flex flex-column">
+        <div class="text-muted" style="font-size: 12px;">روابط عمومی</div>
+        <div class="text-muted" style="font-size: 12px;">Info@prostore.com</div>
+      </div>
+    </div>
+  </div>
+  <div class="d-flex mt-3 justify-content-center">
+    <img src="icon/cash-on-delivery.svg" alt="">
+    <img src="icon/days-return.svg" alt="">
+    <img src="icon/original-products.svg" alt="">
+    <img src="icon/express-delivery.svg" alt="">
+  </div>
+  <b class="mt-4 text-danger text-center">فروشگاه اینترنتی پرو استور</b>
+  <p class="mt-2" style="font-size: 12px; text-align: justify;">فروشگاه اینترنتی پرواستور به طور رسمی در فروردین ماه ۹۹ با توجه به رشد روزافزون خدمات اینترنتی و دنیای تکنولوژی در جهان امروز و نیاز به کالاهای دیجیتال تاسیس شد. هدف این فروشگاه اینترنتی خدمت‌رسانی و تامین جدیدترین مدل‌ها از معتبرترین برند‌های کالای دیجیتال ، لوازم خانگی و سرگرمی است.</p>
+  <div class="d-flex justify-content-center">
+    <img style="width: 74px; height: 74px;" src="img/logo.png" alt="">
+    <img style="width: 74px; height: 74px;" src="img/samandehi.webp" alt="">
+  </div>
+</div>
+
+
+<!-- nav responsive -->
+<div id="navr" class="col-12">
+  <a href="mian.html" class="col-3">
+    <img class="d-block m-auto" src="img/svgexport-23.svg" alt="">
+    <p class="text-danger">خانه</p>
+  </a>
+  <div id="navr-dropup" class="col-3">
+    <div class="btn-group dropup">
+      <img class="d-block m-auto" src="img/svgexport-21.svg" data-bs-toggle="dropdown" aria-expanded="false">
+      <ul class="dropdown-menu">
+        <li><a class="dropdown-item" href="laptop.html">لپتاپ</a></li>
+        <li><a class="dropdown-item" href="phone.html">موبایل</a></li>
+        <li><a class="dropdown-item" href="camera.html">دوربین</a></li>
+      </ul>
+    </div>
+    <p class="text-black-50">دسته بندی</p>
+  </div>
+  <a class="col-3">
+    <img class="d-block m-auto" src="img/sv-5.svg" alt="">
+    <p class="text-black-50">سبد خرید</p>
+  </a>
+  <a href="login.html" class="col-3">
+    <img class="d-block m-auto" src="img/sv-4.svg" alt="">
+    <p class="text-black-50">ورود</p>
+  </a>
+</div>
+
+
+
+      <script > 
+        // console.log(na)
+        // document.getElementById('registered').innerHTML = 
+        // `
+        // <p id="registered" class="mt-2">${na} خوش آمدید</p>
+        // `
+        function scroll() {
+          if(window.pageYOffset > 133) {
+            document.querySelector('header').classList.add('sticky');
+          }
+          else {
+            document.querySelector('header').classList.remove('sticky');
+          }
+          if (window.pageYOffset > document.querySelector('#Laptop-brand').offsetTop / 2) {
+            for(let i = 0; i < 4; i++) {
+              document.querySelectorAll('.brand-hover')[i].classList.add('brand-popup');
+            }
+          }
+          if (window.pageYOffset > document.querySelector('#phone-brand').offsetTop / 2) {
+            for(let i = 4; i < 8; i++) {
+              document.querySelectorAll('.brand-hover')[i].classList.add('brand-popup');
+            }
+          }
+          if (window.pageYOffset > document.querySelector('#camera-brand').offsetTop / 2) {
+            for(let i = 8; i < 12; i++) {
+              document.querySelectorAll('.brand-hover')[i].classList.add('brand-popup');
+            }
+          }
+        }
+        let product = {};
+        let list = new Array();
+        let count = 0;
+        function addbac(t) {
+          let img = t.parentNode.parentNode.children[0].src.slice(22);
+          let name = t.parentNode.parentNode.children[2].innerHTML;
+          let price = t.parentNode.parentNode.children[4].innerHTML;
+          product[0] = img;
+          product[1] = name;
+          product[2] = price;
+          list.push(product);
+          count ++;
+            if (count >= 1) {
+              document.querySelector('#counter').classList.add('countershow');
+              document.querySelector('#counter').innerHTML = count;
+            }
+          // modal
+          document.querySelector("#added").classList.add('added');
+          // ul
+          let bagitemlist = document.getElementById('bag-items');
+          let listitem = document.createElement('li');
+          listitem.style.display = 'flex';
+          listitem.style.borderBottom = 'solid 1px black'
+          listitem.innerHTML = 
+            ` 
+            <div class="d-block mt-2">
+                <button style="width:20px; height:20px;" class="btn btn-close removebasc"></button>
+                <img src="${img}" alt="" style="width:100px; height:100px;">  
+            </div>
+            <br>
+            <br>
+            <div class="ms-2 mt-4 mb-4" style="margin-top:10px; font-size: 16px;">
+                <span>${name}</span>
+                <br>
+                <button class="btn btn-outline-danger mt-2">${price}</button>
+            </div>
+            `
+            ;
+            let removeButton = listitem.querySelector('.removebasc');
+            removeButton.addEventListener('click', () => {
+              listitem.remove();
+              count = bagitemlist.children.length;
+              document.querySelector('#counter').innerHTML = count;
+              if (count == 0) {
+                document.querySelector('#counter').classList.remove('countershow');
+              }
+            });
+          bagitemlist.appendChild(listitem);
+        }
+        function unadded() {
+          document.querySelector("#added").classList.remove('added');
+        }
+        function showbasc() {
+          let showbasc = document.getElementById('showbasc');
+          if (showbasc.style.display === 'none') {
+              showbasc.style.display = 'block';
+          } 
+          else {
+              showbasc.style.display = 'none';
+          }
+        }
+      </script>
+
+
+  </body>
+</html>
+
+ 

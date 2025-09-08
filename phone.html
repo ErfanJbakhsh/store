@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="phone.css" />
+    <link rel="stylesheet" href="font.css" />
+    <link rel="stylesheet" href="css/bootstrap.rtl.min.css" />
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <title>موبایل</title>
+  </head>
+  <body onscroll="scroll()">
+    <header class="d-flex justify-content-between">
+      <div class="d-flex gap-2">
+        <a href="mian.html"><p class="logo ms-lg-3"><span class="text-danger">Pro</span>store.ir</p></a>
+        <input class="form-control m-auto col-lg-10 ms-5 bg-body-tertiary" type="search" placeholder="جستجو" aria-label="Search">
+      </div>
+      <div id="counter"></div>
+      <div id="submit" class="mt-2 d-flex justify-content-between gap-1">
+        <img class="img-nav mt-2" src="icon/icons8-account-100.png" alt="" />
+        <a class="text-decoration-none text-black mt-2" href="login.html">ورود</a>
+        <p class="mt-2"> | </p>
+        <a class="text-decoration-none text-black mt-2" href="register.html">ثبت نام</a>
+        <div id="div-shopbag" class="d-flex gap-2 ms-4" onmouseenter="showbasc()">
+          <img class="img-nav1" src="icon/icons8-shopping-cart-64 (1).png" alt="">
+          <p class="mt-1">سبد خرید</p>
+        </div>
+        <div id="showbasc">
+          <p class="text-center">سبد خرید</p>
+          <ul id="bag-items"></ul>
+        </div>
+    </header>
+      <nav class="navbar navbar-expand nav-underline">
+        <div class="navbar bg-body">
+          <ul class="navbar-nav gap-4 col-12">
+            <li class="nav-item dropdown">
+              <a class="nav-link text-black d-flex gap-2" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                <img src="icon/svgexport-3.svg" alt="">
+                دسته بندی محصولات
+              </a>
+              <ul class="dropdown-menu">
+                <li>
+                  <a class="dropdown-item gap-2" href="laptop.html">
+                    <img src="img/DESKTOPMENU-018e836a-16ec-453b-8059-6c915060aa41.png" alt="">
+                    لپتاپ
+                  </a>
+                </li>
+                <li>
+                  <a class="dropdown-item gap-2" href="phone.html">
+                    <img src="img/DESKTOPMENU-a746e584-04e2-4476-864a-155bbdbb2aa8.png" alt="">
+                    موبایل
+                  </a>
+                </li>
+                <li>
+                  <a class="dropdown-item gap-2" href="camera.html">
+                    <img src="img/DESKTOPMENU-dc01dd8c-203b-4b6a-a227-581c7b8c9331.png" alt="">
+                    دوربین
+                  </a>
+                </li>
+              </ul>
+            </li>
+            <li class="nav-item d-flex">
+              <img src="icon/svgexport-5.svg" alt="">
+              <a class="nav-link text-black" href="#">خرید اقساطی</a>
+            </li>
+            <li class="nav-item d-flex">
+              <img src="icon/svgexport-6.svg" alt="">
+              <a class="nav-link text-black" href="#">مجله پرو استور</a>
+            </li>
+            <li class="nav-item d-flex">
+              <img src="icon/svgexport-7.svg" alt="">
+              <a class="nav-link text-black" href="#">پیشنهاد طلایی</a>
+            </li>
+            <li class="nav-item d-flex">
+              <img src="icon/svgexport-8.svg" alt="">
+              <a class="nav-link text-black" href="#">شعب پرو استور</a>
+            </li>
+            <li class="nav-item d-flex">
+              <img src="icon/svgexport-9.svg" alt="">
+              <a class="nav-link text-black" href="#">نمایندگی پرو استور بگیرید !</a>
+            </li>
+          </ul>
+        </div>
+        <div class="modal" id="added">
+          <div class="modal-dialog">
+            <div class="modal-content">
+              <div class="modal-header text-center">
+                محصول به سبد خرید اضافه شد
+              </div>
+              <div class="modal-footer">
+                <button 
+                  onclick="unadded()"
+                  class="btn btn-danger m-auto">متوجه شدم</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </nav>
+    <br>
+    
+    <!-- scroll mobile -->
+    <article class="mb-3 filter-responsive gap-2">
+      <div style="height: 40px;" class="badge d-flex text-bg-light gap-2">
+        <img style="width: 20px; height: 20px;" class="mt-1" src="icon2/svgexport-5.svg" alt="">
+        <p class="mt-2">پربازدید ترین</p>
+      </div>
+      <div style="height: 40px;" class="badge d-flex text-bg-light gap-2">
+        <img style="width: 20px; height: 20px;" class="mt-1" src="icon2/svgexport-6.svg" alt="">
+        <p class="mt-2">فیلتر</p>
+      </div>
+      <div style="height: 40px;" class="badge d-flex text-bg-light gap-2">
+        <img style="width: 20px; height: 20px;" class="mt-1" src="icon2/svgexport-5.svg" alt="">
+        <p class="mt-2">رنگ</p>
+      </div>
+      <div style="height: 40px;" class="badge d-flex text-bg-light">
+        <p class="mt-2">ارسال امروز</p>
+      </div>
+      <div style="height: 40px;" class="badge d-flex text-bg-light">
+        <p class="mt-2">ارسال فروشنده</p>
+      </div>
+    </article>
+    <article class="m-auto" id="phone-brand">
+    <article class="products-scroll">
+      <div class="d-flex flex-wrap justify-content-center">
+        <a href="product.html" class="card-products-scroll">
+          <img class="card-products-scroll-img" src="img/c0e079b958167bd0fdef1f0e12440e7fed29b1bd_1727853611.webp" alt="">
+          <div id="ft" class="icon-product-cards d-flex badge rounded-4 col-6 btn bg-light"><img src="icon/truck-fast-solid.svg" alt=""><p>ارسال سریع</p></div>
+          <p>گوشی موبایل اپل مدل iPhone 13 Pro Max ZDA تک سیم</p>
+          <div id="ft" class="icon-product-card d-flex justify-content-between ps-2 pe-2 mt-1"><img onclick="addbac(this)" class="mt-1 add-basc" src="icon/shopping-bag.svg" alt=""><div class=" d-flex badge col-4"><p>4.6</p><img src="icon/star-solid.svg" alt=""></div></div>
+          <button class="btn btn-success text-light ms-4">۹۲,۰۲۰,۰۰۰ تومان</button>
+        </a>
+        <a class="card-products-scroll">
+          <img class="card-products-scroll-img" src="img/42e6fe2ec2fd02c1e52abda18534bf403fd8f8e8_1727685940.webp" alt="">
+          <div id="ft" class="icon-product-cards d-flex badge rounded-4 col-6 btn bg-light"><img src="icon/truck-fast-solid.svg" alt=""><p>ارسال سریع</p></div>
+          <p>گوشی موبایل سامسونگ مدل S24 FE دو سیم کارت </p>
+          <div id="ft" class="icon-product-card d-flex justify-content-between ps-2 pe-2"><img onclick="addbac(this)" class="mt-1 add-basc" src="icon/shopping-bag.svg" alt=""><div class=" d-flex badge col-4"><p>4.6</p><img src="icon/star-solid.svg" alt=""></div></div>
+          <button class="btn btn-success text-light ms-4">48,000,000 تومان</button>
+        </a>
+        <a class="card-products-scroll">
+          <img class="card-products-scroll-img" src="img/8c776cb3a61dbf955a8f9af271522cd10661bce7_1729494166.webp" alt="">
+          <div id="ft" class="icon-product-cards d-flex badge rounded-4 col-6 btn bg-light"><img src="icon/truck-fast-solid.svg" alt=""><p>ارسال سریع</p></div>
+          <p>گوشی موبایل شیائومی مدل Redmi Note 13 4G</p>
+          <div id="ft" class="icon-product-card d-flex justify-content-between ps-2 pe-2"><img onclick="addbac(this)" class="mt-1 add-basc" src="icon/shopping-bag.svg" alt=""><div class=" d-flex badge col-4"><p>4.6</p><img src="icon/star-solid.svg" alt=""></div></div>
+          <button class="btn btn-success text-light ms-4">۹,۹۲۹,۰۰۰ تومان</button>
+        </a>
+        <a class="card-products-scroll">
+          <img class="card-products-scroll-img" src="img/8da0ac0e9c414ff6bc745cd6b032ef61e6d93cf1_1730113501.webp" alt="">
+          <div id="ft" class="icon-product-cards d-flex badge rounded-4 col-6 btn bg-light"><img src="icon/truck-solid.svg" alt=""><p>ارسال رایگان</p></div>
+          <p>گوشی موبایل اپل مدل iPhone 13 CH دو سیم‌ کارت</p>
+          <div id="ft" class="icon-product-card d-flex justify-content-between ps-2 pe-2"><img onclick="addbac(this)" class="mt-1 add-basc" src="icon/shopping-bag.svg" alt=""><div class=" d-flex badge col-4"><p>4.6</p><img src="icon/star-solid.svg" alt=""></div></div>
+          <button class="btn btn-success text-light ms-4">۴۷,۴۴۰,۰۰۰ تومان</button>
+        </a>
+        <a class="card-products-scroll">
+          <img  class="card-products-scroll-img" src="img/4080a289e33e3c79fb4f99928355128721f1f39f_1726036489.webp" alt="">
+          <div id="ft" class="icon-product-cards d-flex badge rounded-4 col-6 btn bg-light">
+            <img  src="icon/truck-fast-solid.svg" alt=""><p>ارسال سریع</p>
+          </div>
+          <p>گوشی موبایل سامسونگ مدل Galaxy A05 دو سیم کارت</p>
+          <div id="ft" class="icon-product-card d-flex justify-content-between ps-2 pe-2"><img onclick="addbac(this)" class="mt-1 add-basc" src="icon/shopping-bag.svg" alt=""><div class=" d-flex badge col-4"><p>4.6</p><img src="icon/star-solid.svg" alt=""></div></div>
+          <button class="btn btn-success text-light ms-4">۵,۳۶۵,۰۰۰ تومان</button>
+        </a>
+        <a class="card-products-scroll">
+          <img class="card-products-scroll-img" src="img/c5de8a24810b061f54bd35379d3d6562bdd8b412_1730109816.webp" alt="">
+          <div  id="ft" class="icon-product-card1 d-flex badge rounded-4 col-6 btn bg-light"><img src="icon/truck-fast-solid.svg" alt=""><p>ارسال سریع</p></div>
+          <p>گوشی موبایل هوآوی مدل Pura 70 دو سیم کارت</p>
+          <div id="ft" class="icon-product-card d-flex justify-content-between ps-2 pe-2"><img onclick="addbac(this)" class="mt-1 add-basc" src="icon/shopping-bag.svg" alt=""><div class=" d-flex badge col-4"><p>4.6</p><img src="icon/star-solid.svg" alt=""></div></div>
+          <button class="btn btn-success text-light ms-4">6,۳۶۵,۰۰۰ تومان</button>
+        </a>
+      </div>
+    </article>
+  </article>
+
+  <br>
+    <main>
+      <section class="gap-3 pe-3 main">
+        <section id="a-d-mahsool">
+          <div class="accordion" id="accordion4Example">
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                  برند
+                </button>
+              </h2>
+              <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#accordionExample">
+                <div class="accordion-body d-block">
+                  <div class="d-flex justify-content-start gap-2">
+                    <input type="radio">
+                    <p class="mt-3">iphone</p>
+                  </div>
+                  <div class="d-flex justify-content-start gap-2">
+                    <input type="radio">
+                    <p class="mt-3">sumsong</p>
+                  </div>
+                  <div class="d-flex justify-content-start gap-2">
+                    <input type="radio">
+                    <p class="mt-3">honor</p>
+                  </div>
+                  <div class="d-flex justify-content-start gap-2">
+                    <input type="radio">
+                    <p class="mt-3">xiomi</p>
+                  </div>
+                  <div class="d-flex justify-content-start gap-2">
+                    <input type="radio">
+                    <p class="mt-3">همه برند ها</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                  رنگ
+                </button>
+              </h2>
+              <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+                <div class="accordion-body">
+                  <div class="d-flex justify-content-between">
+                    <p>مشکی</p>
+                    <div style="width: 10px; height: 10px;" class="bg-dark rounded-circle mt-2"></div>
+                  </div>
+                  <div class="d-flex justify-content-between">
+                    <p>آبی</p>
+                    <div style="width: 10px; height: 10px;" class="bg-primary rounded-circle mt-2"></div>
+                  </div>
+                  <div class="d-flex justify-content-between">
+                    <p>قرمز</p>
+                    <div style="width: 10px; height: 10px;" class="bg-danger rounded-circle mt-2"></div>
+                  </div>
+                  <div class="d-flex justify-content-between">
+                    <p>سبز</p>
+                    <div style="width: 10px; height: 10px;" class="bg-success rounded-circle mt-2"></div>
+                  </div>
+                  <div class="d-flex justify-content-between">
+                    <p>زرد</p>
+                    <div style="width: 10px; height: 10px;" class="bg-warning rounded-circle mt-2"></div>
+                  </div>
+                  <div class="d-flex justify-content-between">
+                    <p>خاکستری</p>
+                    <div style="width: 10px; height: 10px;" class="bg-secondary rounded-circle mt-2"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                  ظرفیت حافظه
+                </button>
+              </h2>
+              <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+                <div class="accordion-body">
+                  برای دستگاه‌هایی مانند گوشی‌های هوشمند، تبلت‌ها، و لپ‌تاپ‌ها، انتخاب ظرفیت حافظه (مانند 64GB، 128GB، 1TB) به شما کمک می‌کند تا محصولی متناسب با نیاز ذخیره‌سازی خود پیدا کنید.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+                  پردازنده (CPU)
+                </button>
+              </h2>
+              <div id="collapseFour" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+                <div class="accordion-body">
+                  انتخاب پردازنده مناسب برای عملکرد بهینه محصول اهمیت دارد. پردازنده‌های سری i7، i9 برای لپ‌تاپ‌ها و گوشی‌ها، یا پردازنده‌های ARM برای برخی از گوشی‌ها و تبلت‌ها می‌توانند تفاوت‌های زیادی در عملکرد ایجاد کنند.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFive" aria-expanded="false" aria-controls="collapseFive">
+                  رزولوشن صفحه نمایش
+                </button>
+              </h2>
+              <div id="collapseFive" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+                <div class="accordion-body">
+                  رزولوشن صفحه نمایش به کیفیت تصویر دستگاه اشاره دارد. برای تلویزیون‌ها، مانیتورها یا گوشی‌های هوشمند، انتخاب رزولوشن 4K یا Full HD می‌تواند تفاوت قابل توجهی ایجاد کند.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSix" aria-expanded="false" aria-controls="collapseSix">
+                  عمر باتری
+                </button>
+              </h2>
+              <div id="collapseSix" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+                <div class="accordion-body">
+                  یکی از ویژگی‌های مهم برای گوشی‌های هوشمند، لپ‌تاپ‌ها، و تبلت‌ها، عمر باتری است. بسته به استفاده روزانه شما، ممکن است نیاز به محصولی با عمر باتری طولانی‌تر داشته باشید.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSeven" aria-expanded="false" aria-controls="collapseSeven">
+                  سیستم عامل
+                </button>
+              </h2>
+              <div id="collapseSeven" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+                <div class="accordion-body">
+                  انتخاب سیستم عامل (مانند اندروید، iOS، ویندوز، macOS) می‌تواند تجربه کاربری شما را تغییر دهد. برخی افراد ترجیح می‌دهند از سیستم‌عامل‌های خاص برای همخوانی با دیگر دستگاه‌ها و نرم‌افزارهای خود استفاده کنند.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseEight" aria-expanded="false" aria-controls="collapseEight">
+                  ابعاد و اندازه
+                </button>
+              </h2>
+              <div id="collapseEight" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+                <div class="accordion-body">
+                  این فیلتر برای محصولاتی مانند تلویزیون‌ها، لپ‌تاپ‌ها و گوشی‌ها مفید است، زیرا برخی افراد ممکن است به ابعاد خاصی نیاز داشته باشند.
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <br>
+        <section id="s-d-mahsool">
+          <div class="d-flex flex-wrap align-items-center gap-2">
+            <img class="ms-2" src="icon/svgexport-10.svg" alt=""">
+            <p class="mt-3 ">مرتب سازی براساس :</p>
+            <p class="mt-3 text-danger">بیشترین قیمت</p>
+            <p class="mt-3 text-black-50">کمترین قیمت</p>
+            <p class="mt-3 text-black-50">جدیدترین ها</p>
+            <p class="mt-3 text-black-50">پرفروش ترین ها</p>
+          </div>
+            <article class="d-flex flex-wrap justify-content-center">
+                <a href="product.html" class="d-mahsool">
+                    <img class="card-products-scroll-img" src="img/c0e079b958167bd0fdef1f0e12440e7fed29b1bd_1727853611.webp" alt="">
+                    <div class="rounded-circle color"></div>
+                    <div class="icon-product-card d-flex badge rounded-4 col-4 btn bg-light"><img src="icon/truck-fast-solid.svg" alt=""><p>ارسال سریع</p></div>
+                    <p>گوشی موبایل اپل مدل iPhone 13 Pro Max ZDA تک سیم‌ کارت ظرفیت 256 گیگابایت و رم 6 گیگابایت - نات اکتیو ریفربیش پارت نامبر F</p>
+                    <div class="icon-product-card mt-1 d-flex justify-content-between ps-2 pe-2"><img onclick="addbac(this)" class="mt-1 add-basc" src="icon/shopping-bag.svg" alt=""><div class="d-flex badge col-3"><p>4.6</p><img src="icon/star-solid.svg" alt=""></div></div>
+                    <button class="btn btn-success text-light">۹۲,۰۲۰,۰۰۰ تومان</button>
+                </a>
+                <div class="d-mahsool">
+                    <img class="card-products-scroll-img" src="img/42e6fe2ec2fd02c1e52abda18534bf403fd8f8e8_1727685940.webp" alt="">
+                    <div class="rounded-circle color bg-black"></div>
+                    <div class="icon-product-card d-flex badge rounded-4 col-4 btn bg-light"><img src="icon/truck-fast-solid.svg" alt=""><p>ارسال سریع</p></div>
+                    <p>گوشی موبایل سامسونگ مدل S24 FE دو سیم کارت ظرفیت 256 گیگابایت و رم 8 گیگابایت - ویتنام</p>
+                    <div class="icon-product-card mt-1 d-flex justify-content-between ps-2 pe-2"><img onclick="addbac(this)" class="mt-1 add-basc" src="icon/shopping-bag.svg" alt=""><div class="d-flex badge col-3"><p>4.6</p><img src="icon/star-solid.svg" alt=""></div></div>
+                    <button class="btn btn-success text-light">48,000,000 تومان</button>
+                </div>
+                <div class="d-mahsool">
+                    <img class="card-products-scroll-img" src="img/8c776cb3a61dbf955a8f9af271522cd10661bce7_1729494166.webp" alt="">
+                    <div class="rounded-circle color bg-primary"></div>
+                    <div class="icon-product-card d-flex badge rounded-4 col-4 btn bg-light"><img src="icon/truck-fast-solid.svg" alt=""><p>ارسال سریع</p></div>
+                    <p>گوشی موبایل شیائومی مدل Redmi Note 13 4G دو سیم کارت ظرفیت 256 گیگابایت و رم 8 گیگابایت</p>
+                    <div class="icon-product-card mt-1 d-flex justify-content-between ps-2 pe-2"><img onclick="addbac(this)" class="mt-1 add-basc" src="icon/shopping-bag.svg" alt=""><div class="d-flex badge col-3"><p>4.6</p><img src="icon/star-solid.svg" alt=""></div></div>
+                    <button class="btn btn-success text-light">۹,۹۲۹,۰۰۰ تومان</button>
+                </div>
+                <div class="d-mahsool">
+                    <img class="card-products-scroll-img" src="img/8da0ac0e9c414ff6bc745cd6b032ef61e6d93cf1_1730113501.webp" alt="">
+                    <div class="rounded-circle color bg-primary"></div>
+                    <div class="icon-product-card d-flex badge rounded-4 col-4 btn bg-light"><img src="icon/truck-solid.svg" alt=""><p>ارسال رایگان</p></div>
+                    <p>گوشی موبایل اپل مدل iPhone 13 CH دو سیم‌ کارت ظرفیت 128 گیگابایت و رم 4 گیگابایت - نات اکتیو</p>
+                    <div class="icon-product-card mt-1 d-flex justify-content-between ps-2 pe-2"><img onclick="addbac(this)" class="mt-1 add-basc" src="icon/shopping-bag.svg" alt=""><div class="d-flex badge col-3"><p>4.6</p><img src="icon/star-solid.svg" alt=""></div></div>
+                    <button class="btn btn-success text-light">۴۷,۴۴۰,۰۰۰ تومان</button>
+                </div>
+                <div class="d-mahsool">
+                    <img class="card-products-scroll-img" src="img/4080a289e33e3c79fb4f99928355128721f1f39f_1726036489.webp" alt="">
+                    <div class="rounded-circle color bg-secondary"></div>
+                    <div class="icon-product-card d-flex badge rounded-4 col-4 btn bg-light">
+                      <img src="icon/truck-fast-solid.svg" alt=""><p>ارسال سریع</p>
+                    </div>
+                    <p>گوشی موبایل سامسونگ مدل Galaxy A05 دو سیم کارت ظرفیت 64 گیگابایت و رم 4 گیگابایت</p>
+                    <div class="icon-product-card mt-1 d-flex justify-content-between ps-2 pe-2"><img onclick="addbac(this)" class="mt-1 add-basc" src="icon/shopping-bag.svg" alt=""><div class="d-flex badge col-3"><p>4.6</p><img src="icon/star-solid.svg" alt=""></div></div>
+                    <button class="btn btn-success text-light">۵,۳۶۵,۰۰۰ تومان</button>
+                </div>
+                <div class="d-mahsool">
+                    <img class="card-products-scroll-img" src="img/c5de8a24810b061f54bd35379d3d6562bdd8b412_1730109816.webp" alt="">
+                    <div class="rounded-circle color bg-danger"></div>
+                    <div class="icon-product-card d-flex badge rounded-4 col-4 btn bg-light"><img src="icon/truck-fast-solid.svg" alt=""><p>ارسال سریع</p></div>
+                    <p>گوشی موبایل هوآوی مدل Pura 70 دو سیم کارت ظرفیت 256 گیگابایت و رم 12 گیگابایت - به همراه هدفون بلوتوثی هواوی مدل</p>
+                    <div class="icon-product-card mt-1 d-flex justify-content-between ps-2 pe-2"><img onclick="addbac(this)" class="mt-1 add-basc" src="icon/shopping-bag.svg" alt=""><div class="d-flex badge col-3"><p>4.6</p><img src="icon/star-solid.svg" alt=""></div></div>
+                    <button class="btn btn-success text-light">6,۳۶۵,۰۰۰ تومان</button>
+                </div>
+                <div class="d-mahsool">
+                    <img class="card-products-scroll-img" src="img/c23b49b0be1c4ae5b2a3d7a3281d2f1731065243_1726037574.webp" alt="">
+                    <div class="rounded-circle color bg-danger"></div>
+                    <div class="icon-product-card d-flex badge rounded-4 col-4 btn bg-light"><img src="icon/truck-fast-solid.svg" alt=""><p>ارسال سریع</p></div>
+                    <p>گوشی موبایل هوآوی مدل Pura 70 دو سیم کارت ظرفیت 256 گیگابایت و رم 12 گیگابایت - به همراه هدفون بلوتوثی هواوی مدل</p>
+                    <div class="icon-product-card mt-1 d-flex justify-content-between ps-2 pe-2"><img onclick="addbac(this)" class="mt-1 add-basc" src="icon/shopping-bag.svg" alt=""><div class="d-flex badge col-3"><p>4.6</p><img src="icon/star-solid.svg" alt=""></div></div>
+                    <button class="btn btn-success text-light">6,۳۶۵,۰۰۰ تومان</button>
+                </div>
+                <div class="d-mahsool">
+                    <img class="card-products-scroll-img" src="img/c5de8a24810b061f54bd35379d3d6562bdd8b412_1730109816.webp" alt="">
+                    <div class="rounded-circle color bg-danger"></div>
+                    <div class="icon-product-card d-flex badge rounded-4 col-4 btn bg-light"><img src="icon/truck-fast-solid.svg" alt=""><p>ارسال سریع</p></div>
+                    <p>گوشی موبایل هوآوی مدل Pura 70 دو سیم کارت ظرفیت 256 گیگابایت و رم 12 گیگابایت - به همراه هدفون بلوتوثی هواوی مدل</p>
+                    <div class="icon-product-card mt-1 d-flex justify-content-between ps-2 pe-2"><img onclick="addbac(this)" class="mt-1 add-basc" src="icon/shopping-bag.svg" alt=""><div class="d-flex badge col-3"><p>4.6</p><img src="icon/star-solid.svg" alt=""></div></div>
+                    <button class="btn btn-success text-light">6,۳۶۵,۰۰۰ تومان</button>
+                </div>
+                <div class="d-mahsool">
+                    <img class="card-products-scroll-img" src="img/c5de8a24810b061f54bd35379d3d6562bdd8b412_1730109816.webp" alt="">
+                    <div class="rounded-circle color bg-danger"></div>
+                    <div class="icon-product-card d-flex badge rounded-4 col-4 btn bg-light"><img src="icon/truck-fast-solid.svg" alt=""><p>ارسال سریع</p></div>
+                    <p>گوشی موبایل هوآوی مدل Pura 70 دو سیم کارت ظرفیت 256 گیگابایت و رم 12 گیگابایت - به همراه هدفون بلوتوثی هواوی مدل</p>
+                    <div class="icon-product-card mt-1 d-flex justify-content-between ps-2 pe-2"><img onclick="addbac(this)" class="mt-1 add-basc" src="icon/shopping-bag.svg" alt=""><div class="d-flex badge col-3"><p>4.6</p><img src="icon/star-solid.svg" alt=""></div></div>
+                    <button class="btn btn-success text-light">6,۳۶۵,۰۰۰ تومان</button>
+                </div>
+                <div class="d-mahsool">
+                    <img class="card-products-scroll-img" src="img/c0e079b958167bd0fdef1f0e12440e7fed29b1bd_1727853611.webp" alt="">
+                    <div class="rounded-circle color"></div>
+                    <div class="icon-product-card d-flex badge rounded-4 col-4 btn bg-light"><img src="icon/truck-fast-solid.svg" alt=""><p>ارسال سریع</p></div>
+                    <p>گوشی موبایل اپل مدل iPhone 13 Pro Max ZDA تک سیم‌ کارت ظرفیت 256 گیگابایت و رم 6 گیگابایت - نات اکتیو ریفربیش پارت نامبر F</p>
+                    <div class="icon-product-card mt-1 d-flex justify-content-between ps-2 pe-2"><img onclick="addbac(this)" class="mt-1 add-basc" src="icon/shopping-bag.svg" alt=""><div class="d-flex badge col-3"><p>4.6</p><img src="icon/star-solid.svg" alt=""></div></div>
+                    <button class="btn btn-success text-light">۹۲,۰۲۰,۰۰۰ تومان</button>
+                </div>
+                <div class="d-mahsool">
+                    <img class="card-products-scroll-img" src="img/42e6fe2ec2fd02c1e52abda18534bf403fd8f8e8_1727685940.webp" alt="">
+                    <div class="rounded-circle color bg-black"></div>
+                    <div class="icon-product-card d-flex badge rounded-4 col-4 btn bg-light"><img src="icon/truck-fast-solid.svg" alt=""><p>ارسال سریع</p></div>
+                    <p>گوشی موبایل سامسونگ مدل S24 FE دو سیم کارت ظرفیت 256 گیگابایت و رم 8 گیگابایت - ویتنام</p>
+                    <div class="icon-product-card mt-1 d-flex justify-content-between ps-2 pe-2"><img onclick="addbac(this)" class="mt-1 add-basc" src="icon/shopping-bag.svg" alt=""><div class="d-flex badge col-3"><p>4.6</p><img src="icon/star-solid.svg" alt=""></div></div>
+                    <button class="btn btn-success text-light">48,000,000 تومان</button>
+                </div>
+                <div class="d-mahsool">
+                    <img class="card-products-scroll-img" src="img/4080a289e33e3c79fb4f99928355128721f1f39f_1726036489.webp" alt="">
+                    <div class="rounded-circle color bg-secondary"></div>
+                    <div class="icon-product-card d-flex badge rounded-4 col-4 btn bg-light">
+                      <img src="icon/truck-fast-solid.svg" alt=""><p>ارسال سریع</p>
+                    </div>
+                    <p>گوشی موبایل سامسونگ مدل Galaxy A05 دو سیم کارت ظرفیت 64 گیگابایت و رم 4 گیگابایت</p>
+                    <div class="icon-product-card mt-1 d-flex justify-content-between ps-2 pe-2"><img onclick="addbac(this)" class="mt-1 add-basc" src="icon/shopping-bag.svg" alt=""><div class="d-flex badge col-3"><p>4.6</p><img src="icon/star-solid.svg" alt=""></div></div>
+                    <button class="btn btn-success text-light">۵,۳۶۵,۰۰۰ تومان</button>
+                </div>
+            </article>
+        </section>
+      </section>
+      <br>
+      
+
+       <!-- footer -->
+<footer class=" mt-5 bg-white col-lg-12 pt-4">
+  <div class="container">
+    <div class="col-12 mb-4 d-flex">
+      <a class="d-flex" href="mian.html"><p class="logo ms-lg-3"><span class="text-danger">Pro</span>store.ir</p></a>
+    </div>
+    <div class="col-12 d-flex justify-content-between">
+      <div class="d-flex flex-column " style="font-size: 12px;">
+        <p class="mb-2 text-dark font-weight-bold" style="font-size: 14px;">درباره‌ی پرو استور</p>
+        <br>
+        <p class="text-muted font-weight-bold">تماس با ما</p>
+        <p class="text-muted font-weight-bold">درباره‌ی ما</p>
+        <p class="text-muted font-weight-bold">مجله‌ی دی‌جی‌لند</p>
+        <p class="text-muted font-weight-bold">شعب</p>
+        <p class="text-muted font-weight-bold">شرایط و قوانین</p>
+        <p class="text-muted font-weight-bold">خرید اقساطی</p>
+      </div>
+      <div class="d-flex flex-column" style="font-size: 12px;">
+        <p class="mb-2 text-dark font-weight-bold" style="font-size: 14px;">خدمات مشتریان</p>
+        <br>
+        <p class="text-muted font-weight-bold">پرسش‌های متداول</p>
+        <p class="text-muted font-weight-bold">راهنمای خرید</p>
+        <p class="text-muted font-weight-bold">شرایط بازگشت کالا</p>
+        <p class="text-muted font-weight-bold">ثبت شکایات</p>
+        <p class="text-muted font-weight-bold">حریم خصوصی</p>
+      </div>
+      <div class="d-flex flex-column" style="font-size: 12px;">
+        <p class="mb-2 text-dark font-weight-bold" style="font-size: 14px;">دسته‌بندی‌های پربازدید</p>
+        <br>
+        <p class="text-muted font-weight-bold">گوشی موبایل</p>
+        <p class="text-muted font-weight-bold">لپتاب</p>
+        <p class="text-muted font-weight-bold">دوربین عکاسی</p>
+      </div>
+      <div class="d-flex flex-column" style="font-size: 12px;">
+        <p class="mb-2 text-dark font-weight-bold" style="font-size: 14px;">ساعت پاسخگویی</p>
+        <br>
+        <p class="text-muted font-weight-bold">۷ روز هفته از ساعت ۹ الی ۲۰</p>
+        <div class="d-flex flex-column">
+          <div class="d-flex gap-1 cursor-pointer">
+            <img src="img/svgexport-15.svg" alt="Customer Service" class="img-fluid">
+            <div class="d-flex flex-column">
+              <div class="text-muted" style="font-size: 12px;">تلفن امور مشتریان</div>
+              <div class="text-muted" style="font-size: 12px;">021-41016</div>
+            </div>
+          </div>
+          <br>
+          <div class="d-flex gap-1 cursor-pointer">
+            <img src="img/svgexport-16.svg" alt="Public Relations" class="img-fluid">
+            <div class="d-flex flex-column">
+              <div class="text-muted" style="font-size: 12px;">روابط عمومی</div>
+              <div class="text-muted" style="font-size: 12px;">Info@prostore.com</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="d-flex flex-column">
+        <h1 class="text-dark font-weight-bold" style="font-size: 17px; ;">ما را دنبال کنید</h1>
+        <div class="d-flex gap-2 me-5">
+          <img src="img/svgexport-17.svg" alt="Instagram" class="img-fluid">
+          <img src="img/svgexport-18.svg" alt="Facebook" class="img-fluid">
+          <img src="img/svgexport-19.svg" alt="Twitter" class="img-fluid">
+          <img src="img/svgexport-20.svg" alt="LinkedIn" class="img-fluid">
+        </div>
+        <br>
+        <div class="mt-5">
+          <img style="width: 74px; height: 74px;" src="img/logo.png" alt="">
+          <img style="width: 74px; height: 74px;" src="img/samandehi.webp" alt="">
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="d-flex justify-content-start mt-3">
+    <div class="w-50">
+      <h1 class="font-weight-bold text-dark mb-2 ms-2">
+        فروشگاه اینترنتی <span class="text-danger">پرو استور</span>
+      </h1>
+      <p class="text-muted ms-2" style="font-size: 11px;">محتوای این بخش می‌تواند درباره فروشگاه یا توضیحاتی از خدمات باشد.</p>
+    </div>
+  </div>
+</footer>
+<!-- footer scrool -->
+<div class="bg-white container d-flex flex-column justify-content-center" id="footerr">
+  <p class="mt-3 text-center"><span class="text-danger">همراه شما هستیم </span>با ما در ارتباط باشید ...</p>
+  <p style="font-size: 14px;" class="text-muted text-center">7 روز هفته ساعت 9 الی 20</p>
+  <div class="d-flex gap-1  justify-content-center">
+    <div class="d-flex gap-1 cursor-pointer">
+      <img src="img/svgexport-15.svg" alt="Customer Service" class="img-fluid">
+      <div class="d-flex flex-column">
+        <div class="text-muted" style="font-size: 12px;">تلفن امور مشتریان</div>
+        <div class="text-muted" style="font-size: 12px;">021-41016</div>
+      </div>
+    </div>
+    <div class="d-flex gap-1 cursor-pointer">
+      <img src="img/svgexport-16.svg" alt="Public Relations" class="img-fluid">
+      <div class="d-flex flex-column">
+        <div class="text-muted" style="font-size: 12px;">روابط عمومی</div>
+        <div class="text-muted" style="font-size: 12px;">Info@prostore.com</div>
+      </div>
+    </div>
+  </div>
+  <div class="d-flex mt-3 justify-content-center">
+    <img src="icon/cash-on-delivery.svg" alt="">
+    <img src="icon/days-return.svg" alt="">
+    <img src="icon/original-products.svg" alt="">
+    <img src="icon/express-delivery.svg" alt="">
+  </div>
+  <b class="mt-4 text-danger text-center">فروشگاه اینترنتی پرو استور</b>
+  <p class="mt-2" style="font-size: 12px; text-align: justify;">فروشگاه اینترنتی پرو استور به طور رسمی در فروردین ماه ۹۹ با توجه به رشد روزافزون خدمات اینترنتی و دنیای تکنولوژی در جهان امروز و نیاز به کالاهای دیجیتال تاسیس شد. هدف این فروشگاه اینترنتی خدمت‌رسانی و تامین جدیدترین مدل‌ها از معتبرترین برند‌های کالای دیجیتال ، لوازم خانگی و سرگرمی است.</p>
+  <div class="d-flex justify-content-center">
+    <img style="width: 74px; height: 74px;" src="img/logo.png" alt="">
+    <img style="width: 74px; height: 74px;" src="img/samandehi.webp" alt="">
+  </div>
+</div>
+
+      <!-- nav responsive -->
+      <div id="navr" class="col-12">
+        <a href="mian.html" class="col-3">
+          <img class="d-block m-auto" src="img/svgexport-23.svg" alt="">
+          <p class="text-black-50">خانه</p>
+        </a>
+        <div id="navr-dropup" class="col-3">
+          <div class="btn-group dropup">
+            <img class="d-block m-auto" src="img/svgexport-21.svg" data-bs-toggle="dropdown" aria-expanded="false">
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="laptop.html">لپتاپ</a></li>
+              <li><a class="dropdown-item" href="phone.html">موبایل</a></li>
+              <li><a class="dropdown-item" href="camera.html">دوربین</a></li>
+            </ul>
+          </div>
+          <p class="text-black-50">دسته بندی</p>
+        </div>
+        <a class="col-3">
+          <img class="d-block m-auto" src="img/sv-5.svg" alt="">
+          <p class="text-black-50">سبد خرید</p>
+        </a>
+        <a href="login.html" class="col-3">
+          <img class="d-block m-auto" src="img/sv-4.svg" alt="">
+          <p class="text-black-50">ورود</p>
+        </a>
+      </div> 
+    </main>
+    
+
+
+
+    <script > 
+        function scroll() {
+          if(window.pageYOffset > 133) {
+            document.querySelector('header').classList.add('sticky');
+          }
+          else {
+            document.querySelector('header').classList.remove('sticky');
+          }
+        }
+        let product = {};
+        let list = new Array();
+        let count = 0;
+        function addbac(t) {
+          let img = t.parentNode.parentNode.children[0].src.slice(22);
+          let name = t.parentNode.parentNode.children[2].innerHTML;
+          let price = t.parentNode.parentNode.children[4].innerHTML;
+          product[0] = img;
+          product[1] = name;
+          product[2] = price;
+          list.push(product);
+          count ++;
+            if (count >= 1) {
+              document.querySelector('#counter').classList.add('countershow');
+              document.querySelector('#counter').innerHTML = count;
+            }
+          // modal
+          document.querySelector("#added").classList.add('added');
+          // ul
+          let bagitemlist = document.getElementById('bag-items');
+          let listitem = document.createElement('li');
+          listitem.style.display = 'flex';
+          listitem.style.borderBottom = 'solid 1px black'
+          listitem.innerHTML = 
+            ` 
+            <div class="d-block mt-2">
+                <button style="width:20px; height:20px;" class="btn btn-close removebasc"></button>
+                <img src="${img}" alt="" style="width:100px; height:100px;">  
+            </div>
+            <br>
+            <br>
+            <div class="ms-2 mt-4 mb-4" style="margin-top:10px; font-size: 16px;">
+                <span>${name}</span>
+                <br>
+                <button class="btn btn-outline-danger mt-2">${price}</button>
+            </div>
+            `
+            ;
+            let removeButton = listitem.querySelector('.removebasc');
+            removeButton.addEventListener('click', () => {
+              listitem.remove();
+              count = bagitemlist.children.length;
+              document.querySelector('#counter').innerHTML = count;
+              if (count == 0) {
+                document.querySelector('#counter').classList.remove('countershow');
+              }
+            });
+          bagitemlist.appendChild(listitem);
+        }
+        function showbasc() {
+          let showbasc = document.getElementById('showbasc');
+          if (showbasc.style.display === 'none') {
+              showbasc.style.display = 'block';
+          } 
+          else {
+              showbasc.style.display = 'none';
+          }
+        }
+        function unadded() {
+          document.querySelector("#added").classList.remove('added');
+        }
+        
+    </script>
+  </body>
+</html>

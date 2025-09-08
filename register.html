@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="register.css" />
+    <link rel="stylesheet" href="font.css" />
+    <link rel="stylesheet" href="css/bootstrap.rtl.min.css" />
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <title>ثبت نام</title>
+</head>
+<body>
+    <section class="rounded-4">
+        <a href="mian.html" class="btn btn-close"></a>
+        <article class="mt-3 d-flex justify-content-center">
+            <a href="mian.html"><p class="logo"><span class="text-danger">Pro</span>store.ir</p></a>
+        </article>
+        <br>
+        <article>
+          <input onkeydown="onlyletter1(event)" class="input" type="text" placeholder="نام">
+          <input onkeydown="onlyletter2(event)" class="input" type="text" placeholder="نام خانوادگی">
+          <input onkeydown="onlynumber(event)" class="input" type="text" placeholder="شماره تلفن">
+          <p id="hint" class="text-center"></p>
+          <br>
+        </article>
+        <article class="d-flex">
+          <button onclick="add()" class="col-3 btn btn-danger m-auto">ثبت نام</button>
+        </article>
+        <!-- data-bs-toggle="modal" data-bs-target="#sabtnam" -->
+          <br>
+        <p class="text-center m-auto">حساب کابری دارید؟ <a class="sabt-nam-hover opacity-50 text-decoration-none text-black" href="login.html">وارد شوید</a></p>
+    </section>
+    <div class="modal" id="sabtnam">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            ثبت نام شما با موفقیت انجام شد
+          </div>
+          <div class="modal-body">
+            از اینکه ما را برای خرید انتخاب کرده‌اید، سپاسگزاریم. در اینجا می‌توانید با خیال راحت و از میان مجموعه‌ای گسترده از محصولات با کیفیت، انتخاب کنید. هدف ما ارائه بهترین تجربه خرید آنلاین برای شماست، همراه با خدمات مشتریان حرفه‌ای و ارسال سریع.
+          </div>
+          <div class="modal-footer">
+            <a href="main1.html"><button 
+              class="btn btn-danger"  
+              data-bs-dismiss="modal">خروج</button></a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <script>
+      let register = new Array();
+      let count = 0;
+      let count1 = 0;
+      let count2 = 0;
+      function add() {  
+        let na = document.querySelectorAll('.input')[0].value;
+        let fa = document.querySelectorAll('.input')[1].value;
+        let ph = document.querySelectorAll('.input')[2].value;
+        if (na.length > 0 && fa.length > 0 && ph.length > 0) {
+          register.push(na);
+          register.push(fa);
+          register.push(ph);
+          console.log(register);
+          document.getElementById('sabtnam').classList.add('modalshow');
+        }
+      } 
+      function onlyletter1(e) {
+        if((65 <= e.keyCode && e.keyCode <= 90)||(e.keyCode == 8)) {
+          if (e.keyCode == 8) {
+					  if (count1 > 0) {
+					  	count1 --;
+					  }
+				  } 
+          else {
+				  	count1 ++;
+				  }
+          if (count1 < 3) {
+            document.querySelectorAll('.input')[0].classList.add('filltheblank');
+            document.querySelectorAll('.input')[0].classList.remove('filltheblank1');
+            document.getElementById('hint').innerHTML = 'تعداد کاراکتر ها باید از 3 بیشتر باشد';
+            document.getElementById('hint').style.color = 'red';
+          }
+          else if (3 <= count1 <= 10) {
+            document.querySelectorAll('.input')[0].classList.add('filltheblank1');
+            document.querySelectorAll('.input')[0].classList.remove('filltheblank');
+            document.getElementById('hint').innerHTML = '';
+          }
+          if (count1 > 10) {
+            e.preventDefault();
+          }
+        }
+        else {
+          e.preventDefault();
+        }
+      }
+      function onlyletter2(e) {
+        if((65 <= e.keyCode && e.keyCode <= 90)||(e.keyCode == 8)) {
+          if (e.keyCode == 8) {
+					  if (count2 > 0) {
+					  	count2 --;
+					  }
+				  } 
+          else {
+				  	count2 ++;
+				  }
+          if (count2 < 5) {
+            document.querySelectorAll('.input')[1].classList.add('filltheblank');
+            document.querySelectorAll('.input')[1].classList.remove('filltheblank1');
+            document.getElementById('hint').innerHTML = 'تعداد کاراکتر ها باید از 5 بیشتر باشد';
+            document.getElementById('hint').style.color = 'red';
+          }
+          else if (5 <= count2 <= 15) {
+            document.querySelectorAll('.input')[1].classList.add('filltheblank1');
+            document.querySelectorAll('.input')[1].classList.remove('filltheblank');
+            document.getElementById('hint').innerHTML = '';
+          }
+          if (count2 > 15) {
+            e.preventDefault();
+          }
+        }
+        else {
+          e.preventDefault();
+        }
+      }
+      function onlynumber(e) {
+        if((48 <= e.keyCode && e.keyCode <= 57)||(96 <= e.keyCode && e.keyCode <= 105)||(e.keyCode == 8)) {  
+          if (e.keyCode == 8) {
+			      if (count > 0) {
+			      	count --;
+			      }
+			    } 
+          else {
+			    	count ++;
+			    } 
+          if (count < 11) {
+            document.querySelectorAll('.input')[2].classList.add('filltheblank');
+            document.querySelectorAll('.input')[2].classList.remove('filltheblank1');
+            document.getElementById('hint').innerHTML = 'شماره همراه باید 11 کاراکتر باشد';
+            document.getElementById('hint').style.color = 'red';
+          }
+          else if (count == 11) {
+            document.querySelectorAll('.input')[2].classList.add('filltheblank1');
+            document.querySelectorAll('.input')[2].classList.remove('filltheblank');
+            document.getElementById('hint').innerHTML = '';
+          }
+          if (count > 11) {
+            e.preventDefault();
+          }
+          }
+          else {
+            e.preventDefault();
+          }
+      }
+    </script>
+</body>
+</html>

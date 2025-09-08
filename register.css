@@ -1,0 +1,58 @@
+* {
+    box-sizing: border-box !important;
+    direction: rtl !important;
+    font-family: vazir !important;
+}
+body {
+    background: url(img/how-to-clean-gadgets-1366x768.webp) !important;
+}
+body section {
+    width: 30em !important;
+    height: 500px !important;
+    backdrop-filter: blur(20px) !important;
+    margin: auto !important;
+    margin-top: 80px !important;
+    padding: 10px !important;
+} 
+body section article:nth-of-type(1) img {
+    width: 100px !important;
+    height: 100px !important;
+    margin: auto !important;
+    display: flex !important;
+} 
+input {
+    border-radius: 30px !important;
+    outline: none !important;
+    padding: 10px !important;
+    margin-top: 10px !important;
+    margin-right: 5em !important;
+    border: none !important;
+    width: 300px !important;
+}
+.sabt-nam-hover:hover {
+    color: #dc3545 !important;
+    opacity: 1 !important;
+}
+.logo {
+    font-family: logo !important;
+    font-size: 30px !important;
+    font-weight: bold;
+    color: white !important;
+} 
+button {
+    width: 180px !important;
+    height: 40px !important;
+}
+body a {
+    text-decoration: none !important;
+    color: black !important;
+}
+.filltheblank {
+    border: solid 1px red !important;
+}
+.filltheblank1 {
+    border: solid 1px green !important;
+}
+.modalshow {
+    display: block !important;
+}

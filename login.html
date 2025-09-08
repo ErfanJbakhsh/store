@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="login.css" />
+    <link rel="stylesheet" href="font.css" />
+    <link rel="stylesheet" href="css/bootstrap.rtl.min.css" />
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <title>ورود</title>
+</head>
+<body>
+    <section class="rounded-4">
+        <a href="mian.html" class="btn btn-close"></a>
+        <article class="mt-3 d-flex justify-content-center">
+            <a href="mian.html"><p class="logo"><span class="text-danger">Pro</span>store.ir</p></a>
+        </article>
+        <br>
+        <article>
+          <input class="input mt-4" type="text" placeholder="نام کاربری">
+          <input class="input" type="text" placeholder="رمز عبور">
+          <br>
+        </article>
+        <article class="d-flex">
+          <button onclick="login()" class="btn btn-danger m-auto mt-4">ورود</button>
+        </article>
+          <br>
+          <p class="text-center m-auto">حساب کابری ندارید؟ <a class="sabt-nam-hover opacity-50 text-decoration-none text-black" href="register.html">ثبت نام کنید</a></p>
+      </section>
+      <div class="modal" id="sabtnam">
+        <div class="modal-dialog">
+          <div class="modal-content">
+            <div class="modal-header">
+              کاربر گرامی خوش آمدید
+            </div>
+            <div class="modal-footer">
+              <a href="main1.html"><button 
+                class="btn btn-danger"  
+                data-bs-dismiss="modal">خروج</button></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal" id="sabtnamf">
+        <div class="modal-dialog">
+          <div class="modal-content">
+            <div class="modal-header">
+              نام کاربری یا کلمه عبور اشتباه است
+            </div>
+            <div class="modal-footer">
+              <a href="register.html"><button 
+                class="btn btn-success"  
+                data-bs-dismiss="modal">ثبت نام</button></a>
+              <a href="login.html"><button 
+                class="btn btn-danger"  
+                data-bs-dismiss="modal">خروج</button></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <script>
+        function login() {
+          let name = document.querySelectorAll('.input')[0].value;
+          let pass = document.querySelectorAll('.input')[1].value;
+          if(name.length > 0 && pass.length > 0) {
+            if ((name == 'admin') && (pass == 'admin')) {
+              document.getElementById('sabtnam').classList.add('modalshow');
+            }
+            else {
+              document.getElementById('sabtnamf').classList.add('modalshow');
+            }
+          }
+          if (name.length == 0 || pass.length == 0) {
+          document.querySelectorAll('.input')[0].classList.add('filltheblank');
+          document.querySelectorAll('.input')[1].classList.add('filltheblank');
+        }
+        }
+      </script>
+</body>
+</html>
